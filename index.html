@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101b2a" />
+  <meta name="description" content="Powers Assets Prospecting Desk — a private, offline-ready business development CRM." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <title>Powers Assets | Prospecting Desk</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/pa-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">PA</div>
+        <div><div class="brand-name">POWERS <span>ASSETS</span></div><div class="brand-sub">PROSPECTING DESK</div></div>
+      </div>
+      <button class="workspace-switch" id="workspaceSwitch" type="button"><span class="workspace-dot"></span><span id="workspaceLabel">Business Development</span><span class="chevron">⌄</span></button>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="prospects"><span class="nav-icon">◎</span> Prospects <span class="nav-count" id="prospectCount">0</span></button>
+        <button class="nav-item" data-view="maps"><span class="nav-icon">⌖</span> Maps research</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">◷</span> Follow-ups <span class="nav-count" id="taskCount">0</span></button>
+        <button class="nav-item" data-view="pipeline"><span class="nav-icon">▥</span> Deal pipeline</button>
+        <div class="nav-label nav-label-spaced">RESEARCH &amp; SALES</div>
+        <button class="nav-item" data-view="audits"><span class="nav-icon">⌘</span> Website audits</button>
+        <button class="nav-item" data-view="proposals"><span class="nav-icon">▤</span> Proposals</button>
+        <button class="nav-item" data-view="duplicates"><span class="nav-icon">⧉</span> Duplicate review <span class="nav-count warning-count" id="duplicateCount">0</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▧</span> Reports</button>
+        <div class="nav-label nav-label-spaced">SYSTEM</div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings &amp; data</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-indicator"></span><div><strong>Your workspace is private</strong><small>Data stays in this browser</small></div></div>
+        <div class="sidebar-foot"><span>POWERS ASSETS</span><span>LOCAL-FIRST CRM</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div class="breadcrumb">Powers Assets <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div></div>
+        <div class="topbar-actions">
+          <div class="global-search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search businesses, contacts, notes…" autocomplete="off" /><kbd>/</kbd><div class="search-results" id="globalSearchResults"></div></div>
+          <button class="icon-button notification-button" id="notificationButton" title="Enable browser reminders" aria-label="Notifications">♧</button>
+          <button class="avatar-button" id="profileButton" title="Workspace profile">DP</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading dashboard-heading"><div><div class="eyebrow">BUSINESS DEVELOPMENT CONTROL CENTRE</div><h1>Good business starts with <em>good research.</em></h1><p>Find the right businesses, understand their needs, and build relationships that turn into paid work.</p></div><button class="button button-primary" data-action="new-prospect"><span>＋</span> Add prospect</button></div>
+          <div class="stat-grid" id="dashboardStats"></div>
+          <div class="dashboard-grid">
+            <div class="panel priority-panel"><div class="panel-heading"><div><div class="eyebrow">WORK THE RIGHT LEADS FIRST</div><h2>Priority opportunities</h2></div><button class="text-button" data-navigate="prospects">View all prospects ↗</button></div><div id="priorityList" class="priority-list"></div></div>
+            <div class="panel action-panel"><div class="panel-heading"><div><div class="eyebrow">KEEP THE MOMENTUM</div><h2>Today's actions</h2></div><button class="text-button" data-navigate="tasks">All follow-ups ↗</button></div><div id="todayTasks" class="task-preview-list"></div></div>
+            <div class="panel pipeline-summary"><div class="panel-heading"><div><div class="eyebrow">SALES MOVEMENT</div><h2>Pipeline snapshot</h2></div><button class="text-button" data-navigate="pipeline">Open pipeline ↗</button></div><div id="pipelineSnapshot"></div></div>
+            <div class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">RECENT WORK</div><h2>Activity timeline</h2></div></div><div id="recentActivity" class="activity-list"></div></div>
+          </div>
+          <div class="panel quick-start-panel"><div class="quick-start-copy"><div class="eyebrow">A SIMPLE, REPEATABLE SYSTEM</div><h2>From Maps search to a paying client.</h2><p>Capture a business, verify its website status, identify one real opportunity, and follow up consistently. The app keeps the process organised.</p></div><div class="quick-start-steps"><div><b>01</b><span>Discover</span><small>Search a location and industry</small></div><div><b>02</b><span>Qualify</span><small>Verify details and priority</small></div><div><b>03</b><span>Research</span><small>Audit the site and needs</small></div><div><b>04</b><span>Convert</span><small>Reach out and follow through</small></div></div></div>
+        </section>
+
+        <section class="view" id="view-prospects">
+          <div class="page-heading"><div><div class="eyebrow">YOUR BUSINESS OPPORTUNITY DATABASE</div><h1>Prospects</h1><p>Every business in one organised place, with research, contact history and next steps.</p></div><button class="button button-primary" data-action="new-prospect">＋ Add prospect</button></div>
+          <div class="toolbar"><div class="filter-search"><span>⌕</span><input id="prospectSearch" placeholder="Search name, area, service, phone…" /></div><select id="statusFilter" aria-label="Filter by stage"><option value="">All stages</option></select><select id="websiteFilter" aria-label="Filter by website status"><option value="">All website statuses</option><option value="no_website">Verified no website</option><option value="has_website">Has website</option><option value="unknown">Not verified</option></select><select id="industryFilter" aria-label="Filter by industry"><option value="">All industries</option></select><select id="priorityFilter" aria-label="Filter by priority"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select><button class="button button-secondary button-small" id="clearFilters">Clear</button></div>
+          <div class="list-toolbar"><div class="result-count" id="prospectResultCount">0 prospects</div><div class="list-actions"><select id="prospectSort" aria-label="Sort prospects"><option value="priority">Priority first</option><option value="updated">Recently updated</option><option value="created">Recently added</option><option value="name">Business name A–Z</option><option value="stage">Pipeline stage</option></select><button class="button button-secondary button-small" id="exportProspectsCsv">Export CSV</button><button class="button button-secondary button-small" id="importCsvButton">Import CSV</button><input type="file" id="csvFileInput" accept=".csv,text/csv" hidden /></div></div>
+          <div class="table-wrap"><table class="prospect-table"><thead><tr><th>BUSINESS</th><th>WEBSITE STATUS</th><th>LOCATION</th><th>STAGE</th><th>PRIORITY</th><th>NEXT ACTION</th><th></th></tr></thead><tbody id="prospectTableBody"></tbody></table><div id="prospectEmpty" class="empty-state hidden"><div class="empty-illustration">◎</div><h3>No prospects match this view</h3><p>Add a prospect or adjust your filters to see opportunities here.</p><button class="button button-primary" data-action="new-prospect">Add your first prospect</button></div></div>
+        </section>
+
+        <section class="view" id="view-maps">
+          <div class="page-heading"><div><div class="eyebrow">FREE, ORGANIC BUSINESS DISCOVERY</div><h1>Maps research</h1><p>Build targeted Google Maps searches, then capture the businesses worth researching.</p></div><span class="pill pill-free">FREE WORKFLOW</span></div>
+          <div class="maps-layout"><div class="panel maps-builder"><div class="panel-heading"><div><div class="eyebrow">SEARCH BUILDER</div><h2>Find businesses by area</h2></div><span class="map-pin-icon">⌖</span></div><label>Business category<select id="mapsCategory"></select></label><label>Location / target area<input id="mapsLocation" placeholder="e.g. GRA, Port Harcourt, Rivers State" value="Port Harcourt, Rivers State, Nigeria" /></label><label>Optional search refinement<input id="mapsRefinement" placeholder="e.g. independent, established, premium" /></label><div class="maps-search-preview" id="mapsSearchPreview">Hotels in Port Harcourt, Rivers State, Nigeria</div><div class="button-row"><button class="button button-primary" id="openMapsSearch">Open Google Maps ↗</button><button class="button button-secondary" id="openGoogleSearch">Search Google ↗</button><button class="button button-secondary" id="saveMapsSearch">☆ Save search</button></div><div class="saved-search-section"><div class="saved-search-title">SAVED SEARCHES</div><div id="savedSearches" class="saved-search-list"></div></div><div class="divider"></div><h3>Capture from Maps</h3><p class="muted-text">Open a listing in Google Maps, copy its share link, then paste it here. Add the public details you can verify.</p><label>Google Maps listing / share URL<input id="captureMapsUrl" placeholder="Paste Google Maps share link…" /></label><div class="button-row"><button class="button button-secondary" id="parseMapsLink">Read link details</button><button class="button button-primary" id="captureFromMaps">＋ Quick capture</button></div><div class="small-note" id="mapsLinkHint">A Maps link may contain only a short redirect. The business details still need to be confirmed manually.</div></div>
+            <div class="maps-side"><div class="panel capture-guide"><div class="eyebrow">RECOMMENDED CAPTURE ROUTINE</div><h2>Research with intent.</h2><ol class="guide-list"><li><b>Search one industry + one area.</b><span>Work in focused batches so your research stays consistent.</span></li><li><b>Open the business listing.</b><span>Check its name, address, phone, website field, reviews and photos.</span></li><li><b>Save the listing link.</b><span>Use the share button or copy the URL into the capture box.</span></li><li><b>Verify the website status.</b><span>An empty Maps website field is a lead to investigate, not proof that no website exists.</span></li><li><b>Prioritise and follow up.</b><span>Save one concrete observation and the best next action.</span></li></ol></div><div class="panel capture-shortcuts"><div class="panel-heading"><div><div class="eyebrow">QUICK ACTIONS</div><h2>Keep your research moving</h2></div></div><button class="shortcut-row" data-action="new-prospect"><span class="shortcut-icon">＋</span><span><b>Manual prospect capture</b><small>Add a business without a Maps link</small></span><span>↗</span></button><button class="shortcut-row" data-navigate="duplicates"><span class="shortcut-icon">⧉</span><span><b>Review possible duplicates</b><small>Keep your database clean</small></span><span>↗</span></button><button class="shortcut-row" data-navigate="prospects"><span class="shortcut-icon">◎</span><span><b>Open prospect database</b><small>Filter and work your lead list</small></span><span>↗</span></button></div></div></div>
+        </section>
+
+        <section class="view" id="view-tasks">
+          <div class="page-heading"><div><div class="eyebrow">NEVER LET A GOOD LEAD GO COLD</div><h1>Follow-ups &amp; tasks</h1><p>Your next actions, research reminders and conversations that need a response.</p></div><button class="button button-primary" id="addTaskButton">＋ Add task</button></div>
+          <div class="task-summary-grid" id="taskSummary"></div><div class="toolbar task-toolbar"><select id="taskFilter"><option value="open">Open tasks</option><option value="all">All tasks</option><option value="completed">Completed</option><option value="overdue">Overdue</option><option value="today">Due today</option></select><select id="taskTypeFilter"><option value="">All task types</option><option>Research</option><option>Call</option><option>WhatsApp</option><option>Email</option><option>Meeting</option><option>Proposal</option><option>Follow-up</option><option>Other</option></select><button class="button button-secondary button-small" id="exportTasksIcs">Export calendar (.ics)</button></div><div class="panel task-list-panel"><div id="taskList"></div></div>
+        </section>
+
+        <section class="view" id="view-pipeline">
+          <div class="page-heading"><div><div class="eyebrow">FROM FIRST CONTACT TO CLOSED PROJECT</div><h1>Deal pipeline</h1><p>See where every opportunity stands. Move cards between stages as real conversations happen.</p></div><button class="button button-primary" data-action="new-prospect">＋ Add prospect</button></div>
+          <div class="pipeline-help"><span>↔</span> Drag a business card to another stage, or open it to update its status.</div><div class="kanban-board" id="kanbanBoard"></div>
+        </section>
+
+        <section class="view" id="view-audits">
+          <div class="page-heading"><div><div class="eyebrow">OBSERVATION BEFORE RECOMMENDATION</div><h1>Website audits</h1><p>Record what you actually observe, separate it from ideas, and connect improvements to commercial value.</p></div><button class="button button-secondary" data-navigate="prospects">Choose a prospect ↗</button></div>
+          <div class="audit-overview" id="auditOverview"></div><div class="audit-card-grid" id="auditCards"></div><div id="auditEmpty" class="panel empty-inline hidden"><h3>No website audits yet</h3><p>Open a prospect with a website and select “Run website audit” to start a structured review.</p></div>
+        </section>
+
+        <section class="view" id="view-proposals">
+          <div class="page-heading"><div><div class="eyebrow">TURN RESEARCH INTO A CLEAR OFFER</div><h1>Proposals &amp; quotes</h1><p>Track the services offered, estimated value, scope, decision dates and outcomes.</p></div><button class="button button-primary" id="addProposalButton">＋ New proposal</button></div>
+          <div class="proposal-summary" id="proposalSummary"></div><div class="panel proposal-table-panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>PROPOSAL</th><th>BUSINESS</th><th>VALUE</th><th>STATUS</th><th>VALID UNTIL</th><th>UPDATED</th><th></th></tr></thead><tbody id="proposalTableBody"></tbody></table></div><div id="proposalEmpty" class="empty-inline hidden"><h3>No proposals recorded</h3><p>Create a proposal when a prospect is ready to discuss scope and pricing.</p></div></div>
+        </section>
+
+        <section class="view" id="view-duplicates">
+          <div class="page-heading"><div><div class="eyebrow">KEEP THE DATABASE TRUSTWORTHY</div><h1>Duplicate review</h1><p>Find likely duplicate businesses using names, phone numbers, website domains, Maps URLs and addresses.</p></div><button class="button button-primary" id="scanDuplicates">↻ Scan database</button></div>
+          <div class="duplicate-explainer"><div class="duplicate-shield">⧉</div><div><b>Smart matching, human-approved merging.</b><p>Strong matches are flagged using shared phone numbers, domains or Maps identifiers. Similar names and addresses are suggestions only. Nothing gets merged without your approval.</p></div></div><div id="duplicateList" class="duplicate-list"></div><div id="duplicateEmpty" class="panel empty-inline hidden"><h3>Your list looks clean</h3><p>No likely duplicates were found in the current prospect database.</p></div>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading"><div><div class="eyebrow">MEASURE THE WORK THAT CREATES REVENUE</div><h1>Reports &amp; insights</h1><p>Understand your prospecting activity and where your pipeline needs attention.</p></div><button class="button button-secondary" id="downloadReport">Download report</button></div>
+          <div class="report-grid" id="reportMetrics"></div><div class="reports-bottom"><div class="panel"><div class="panel-heading"><div><div class="eyebrow">LEAD DISTRIBUTION</div><h2>By pipeline stage</h2></div></div><div id="stageBars" class="bar-chart"></div></div><div class="panel"><div class="panel-heading"><div><div class="eyebrow">RESEARCH QUALITY</div><h2>Website status</h2></div></div><div id="websiteBreakdown" class="bar-chart"></div></div><div class="panel"><div class="panel-heading"><div><div class="eyebrow">WHERE TO FOCUS</div><h2>Industry mix</h2></div></div><div id="industryBreakdown" class="bar-chart"></div></div><div class="panel"><div class="panel-heading"><div><div class="eyebrow">FOLLOW-THROUGH</div><h2>Activity performance</h2></div></div><div id="activityBreakdown" class="report-insight-list"></div></div></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">OWN YOUR DATA, OWN YOUR WORKFLOW</div><h1>Settings &amp; data</h1><p>Customise the workspace, protect your records and prepare for future integrations.</p></div><span class="pill pill-private">LOCAL-FIRST</span></div>
+          <div class="settings-grid"><div class="settings-main"><div class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">WORKSPACE PROFILE</div><h2>Business details</h2></div></div><div class="form-grid"><label>Workspace name<input id="settingWorkspace" value="Business Development" /></label><label>Business name<input id="settingBusiness" value="Powers Assets" /></label><label>Primary contact name<input id="settingContact" value="Don Powers" /></label><label>Default currency<select id="settingCurrency"><option value="NGN">NGN — Nigerian naira</option><option value="USD">USD — US dollar</option><option value="AED">AED — UAE dirham</option><option value="GBP">GBP — British pound</option><option value="EUR">EUR — Euro</option></select></label><label class="full-span">Default outreach signature<textarea id="settingSignature" rows="3" placeholder="Your name · Powers Assets · phone · website"></textarea></label></div><button class="button button-primary" id="saveSettings">Save settings</button></div>
+              <div class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">DATA PORTABILITY</div><h2>Backup &amp; restore</h2></div><span class="backup-status" id="lastBackupLabel">No backup downloaded yet</span></div><p class="muted-text">Your records are stored in this browser on this device. Export backups regularly and keep a copy somewhere safe, such as Google Drive. GitHub Pages does not sync this data between devices.</p><div class="backup-actions"><button class="button button-primary" id="backupJson">↓ Download full backup (.json)</button><button class="button button-secondary" id="restoreJson">↑ Restore / import backup</button><input type="file" id="jsonFileInput" accept=".json,application/json" hidden /><button class="button button-secondary" id="exportAllCsv">Export all prospects (.csv)</button></div><div class="storage-meter"><div><span>Local database</span><b id="recordCountLabel">0 records</b></div><div class="storage-track"><span id="storageBar"></span></div><small id="storageHelp">Backup regularly to protect your work.</small></div></div>
+              <div class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">WORKFLOW PREFERENCES</div><h2>Smart defaults</h2></div></div><div class="setting-toggle-row"><div><b>Confirm before duplicate saves</b><small>Warn when a new prospect resembles an existing record.</small></div><label class="switch"><input type="checkbox" id="settingDuplicateWarn" checked /><span></span></label></div><div class="setting-toggle-row"><div><b>Show verified no-website prospects first</b><small>Prioritise businesses whose website absence has been checked.</small></div><label class="switch"><input type="checkbox" id="settingNoWebsiteFirst" checked /><span></span></label></div><div class="setting-toggle-row"><div><b>Browser notifications</b><small>Show reminders when the app is open and permission is enabled.</small></div><label class="switch"><input type="checkbox" id="settingNotifications" /><span></span></label></div><div class="setting-toggle-row"><div><b>Compact prospect rows</b><small>Show more businesses on desktop.</small></div><label class="switch"><input type="checkbox" id="settingCompact" /><span></span></label></div></div>
+              <div class="panel settings-panel danger-zone"><div class="panel-heading"><div><div class="eyebrow">CAREFUL — IRREVERSIBLE ACTIONS</div><h2>Data maintenance</h2></div></div><p class="muted-text">Export a backup before destructive changes.</p><div class="button-row"><button class="button button-secondary" id="archiveClosed">Archive won &amp; lost records</button><button class="button button-danger" id="clearDatabase">Delete all local data</button></div></div></div>
+            <aside class="settings-aside"><div class="panel roadmap-panel"><div class="eyebrow">BUILT TO GROW</div><h2>Future integration roadmap</h2><p>Start free. Add services only when they create measurable value.</p><div class="roadmap-item"><span class="roadmap-check">✓</span><div><b>Local prospect CRM</b><small>Included now · no API cost</small></div></div><div class="roadmap-item"><span class="roadmap-check">✓</span><div><b>Maps search &amp; manual capture</b><small>Included now · no API key</small></div></div><div class="roadmap-item"><span class="roadmap-next">2</span><div><b>Official Places API</b><small>Later · server-side integration, quotas and billing controls</small></div></div><div class="roadmap-item"><span class="roadmap-next">3</span><div><b>Cloud sync &amp; team accounts</b><small>Later · secure database and authentication</small></div></div><div class="roadmap-item"><span class="roadmap-next">4</span><div><b>Email, WhatsApp &amp; calendar</b><small>Later · approved provider integrations</small></div></div><div class="roadmap-item"><span class="roadmap-next">5</span><div><b>AI research assistant</b><small>Later · source-backed audits and outreach suggestions</small></div></div></div><div class="panel system-info"><div class="eyebrow">SYSTEM INFORMATION</div><h3>Powers Assets Prospecting Desk</h3><p>Version <b id="appVersion">1.0.0</b></p><p>Schema <b id="schemaVersion">1</b></p><p>Storage <b>IndexedDB (browser)</b></p><p>Mode <b>Offline-ready PWA</b></p><a href="docs/ROADMAP.md" target="_blank" rel="noopener">View product roadmap ↗</a><a href="docs/SECURITY-AND-DATA.md" target="_blank" rel="noopener">Data &amp; privacy guide ↗</a></div></aside></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>© <span id="footerYear"></span> POWERS ASSETS</span><span>BUILD STRATEGICALLY. OPERATE TRANSPARENTLY. CREATE LASTING VALUE.</span><span id="saveStatus">All changes saved locally</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-shell" id="modalShell" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">PROSPECT RECORD</div><h2 id="modalTitle">Add a prospect</h2></div><button class="icon-button modal-close" id="modalClose" aria-label="Close">×</button></div><div class="modal-content" id="modalContent"></div></div></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="mobile-backdrop hidden" id="mobileBackdrop"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
