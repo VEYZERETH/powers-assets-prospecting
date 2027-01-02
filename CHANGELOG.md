@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2027-01-02
+
+- Added transparent prospect-fit scoring and fit-score sorting, using recorded business evidence and explicit reasons.
+- Added industry-specific audit recommendation templates with automatic industry-based defaults.
+- Added lost-deal reason tracking and nurture revisit dates that create or update linked follow-up tasks.
+- Added proposal version history for commercial and scope changes.
+- Blocked outreach draft generation for Do not contact records.
+- Added lost reason and nurture revisit fields to prospect CSV import/export.
+- Added a release QA checklist and refreshed the offline app-shell cache.
+
 ## 1.0.1 — 2027-01-02
 
 - Preserve full international phone numbers during duplicate matching to reduce false positives across country codes.
