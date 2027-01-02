@@ -1,5 +1,5 @@
 /* Static shell cache only. User records live in IndexedDB and are never cleared by this worker. */
-const CACHE_NAME = 'pa-prospecting-shell-v2';
+const CACHE_NAME = 'pa-prospecting-shell-v3';
 const APP_SHELL = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./assets/pa-mark.svg','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
