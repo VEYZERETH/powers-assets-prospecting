@@ -2,7 +2,7 @@
 
 This roadmap is a guide, not a promise that every integration is available now. The guiding rule is to keep the current workflow useful without paid services, then add infrastructure only when volume or revenue justifies it.
 
-## Current foundation — v1.0.0
+## Current foundation — v1.1.0
 
 - Mobile-first dashboard and prospect directory.
 - Local IndexedDB records and offline-ready PWA shell.
@@ -10,7 +10,10 @@ This roadmap is a guide, not a promise that every integration is available now. 
 - Website presence verification states.
 - CSV import/export and full JSON backup/restore.
 - Duplicate suggestions, dismissal and user-approved merge.
-- Lead qualification, priorities, tags, pipeline and archive.
+- Lead qualification, priorities, tags, transparent local fit scoring with visible reasons, pipeline and archive.
+- Lost-deal reasons and scheduled nurture review tasks.
+- Industry-specific audit recommendation templates with industry-based defaults.
+- Proposal version history for commercial changes.
 - Website audit notes, scorecards and free audit shortcuts.
 - Outreach drafts, do-not-contact handling and activity timeline.
 - Follow-up tasks, due dates, ICS export and basic reminders.
@@ -18,14 +21,18 @@ This roadmap is a guide, not a promise that every integration is available now. 
 
 ## Next improvements — no paid API required
 
-1. Add a richer prospect scoring model with configurable weights and transparent reasons.
-2. Add customizable industries, service catalogues, outreach templates and custom fields.
-3. Add saved Maps search presets by location, category and refinement.
-4. Add a dedicated import mapping screen for unfamiliar CSV formats and duplicate-resolution preview.
-5. Add a reusable audit template per industry (hotel, real estate, restaurant, clinic, school, etc.).
-6. Add lost reasons, nurture dates, proposal version history and client handoff checklist.
-7. Add a backup history screen and optional user-triggered local backup reminder cadence.
-8. Add accessibility checks and automated regression tests.
+1. Add configurable scoring weights and allow a user to mark a score reason as relevant/not relevant.
+2. Add editable custom industries, service catalogues, outreach templates and custom fields.
+3. Improve CSV import with user-controlled column mapping, field validation and a full duplicate-resolution preview before committing rows.
+4. Add a proposal-to-client handoff checklist and project delivery tracker.
+5. Add stronger local backup history, scheduled export prompts and restore verification (browser downloads still require user permission).
+6. Add accessibility checks, automated regression tests and repeatable browser-based release testing.
+
+## Cloud synchronisation — only when ready
+
+The current app does not require Cloudflare, a paid API key, a server or a database account. GitHub Pages serves the static app; IndexedDB stores records on the device. This keeps the current workflow free but does not synchronise records across devices.
+
+Cloud sync is a separate phase requiring an authenticated backend, a shared database, access controls, migrations, conflict handling, backups and a secure deployment boundary. A possible future Cloudflare design is Pages (static frontend) + Workers (authenticated API) + D1 (relational records), subject to checking the then-current product limits and terms before implementation. No API token or secret belongs in this public repository. The local-first mode and export/restore must remain available as a fallback.
 
 ## Paid / external integrations — when commercially justified
 
