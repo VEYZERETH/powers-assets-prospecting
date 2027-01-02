@@ -2,7 +2,7 @@
 
 A mobile-first, installable, offline-ready prospecting CRM for discovering businesses, researching their digital presence, managing outreach and moving opportunities through a sales pipeline.
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Technology:** HTML, CSS and vanilla JavaScript; IndexedDB; Progressive Web App  
 **Hosting:** GitHub Pages (free static hosting)  
 **Paid APIs required:** None for the current workflow
@@ -13,7 +13,7 @@ A mobile-first, installable, offline-ready prospecting CRM for discovering busin
 - **Website-status verification:** `Verified no website`, `Has website`, or `Not verified`. A missing website field in Google Maps is not treated as proof that no site exists.
 - **Google Maps and Google Search builder:** generate targeted searches by business category and location, save reusable search presets, open them in Maps or Google Search, then capture listing links/details in the app.
 - **Bulk CSV import and export:** import business rows using common column headings; export prospect records to CSV. A ready-to-fill header template is in `templates/prospect-import-template.csv`.
-- **Duplicate detection:** compares phone numbers, website domains, Google Place IDs, and name/address similarity. It proposes matches; it never silently merges them.
+- **Duplicate detection:** compares full normalised phone numbers, website domains, Google Place IDs, and name/address similarity. It proposes matches; it never silently merges them. International country codes are preserved to reduce false matches.
 - **Duplicate merge review:** choose the record to keep and consolidate missing fields, tags, services, notes, tasks, proposals and activity links.
 - **Sales pipeline:** New → Researched → Qualified → Contacted → Responded → Meeting → Proposal → Negotiation → Won / Lost, plus Nurture. Desktop cards can be dragged between stages.
 - **Website audit records:** structured scores for visual design, mobile, navigation, performance, SEO, content and enquiry conversion. Keeps observed issues separate from recommendations and evidence.
