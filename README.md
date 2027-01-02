@@ -128,7 +128,9 @@ powers-assets-prospecting/
 │   └── pa-mark.svg
 ├── docs/
 │   ├── ROADMAP.md
-│   └── SECURITY-AND-DATA.md
+│   ├── SECURITY-AND-DATA.md
+│   ├── HOSTING-AND-CLOUD-SYNC.md
+│   └── QA-CHECKLIST.md
 ├── .nojekyll
 ├── .gitignore
 ├── LICENSE
