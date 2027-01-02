@@ -5,3 +5,8 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .saved-search-section{margin-top:14px}.saved-search-title{font-size:8px;letter-spacing:1.2px;font-weight:700;color:#929ca7;margin:0 0 6px}.saved-search-list{display:flex;flex-direction:column;gap:4px}.saved-search-row{display:flex;align-items:center;gap:6px;border:1px solid #edf0f2;border-radius:7px;padding:5px 7px}.saved-search-use{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:3px;color:#3b4a5e}.saved-search-use b{font-size:9px;display:block}.saved-search-use small{font-size:8px;color:#8d98a4;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.saved-search-delete{border:0;background:transparent;color:#9ba4ad;font-size:14px;padding:3px 6px}.saved-search-delete:hover{color:#ad4545}
 .compact-rows .prospect-table td{padding-top:7px;padding-bottom:7px}.compact-rows .business-avatar{height:27px;width:27px}
+
+
+/* Prospect opportunity-fit indicator (derived locally from recorded evidence; not an AI prediction). */
+.fit-score{display:inline-flex;align-items:center;margin:5px 0 0 5px;padding:2px 7px;border:1px solid var(--line,#d9dee7);border-radius:999px;font-size:10px;font-weight:700;color:var(--muted,#657184);white-space:nowrap;background:rgba(18,35,56,.035)}
+.proposal-version-item{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line,#d9dee7);border-radius:8px;margin:6px 0}.proposal-version-item small{color:var(--muted,#657184)}
