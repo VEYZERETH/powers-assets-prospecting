@@ -2,7 +2,7 @@
 
 A mobile-first, installable, offline-ready prospecting CRM for discovering businesses, researching their digital presence, managing outreach and moving opportunities through a sales pipeline.
 
-**Version:** 1.0.1  
+**Version:** 1.1.0  
 **Technology:** HTML, CSS and vanilla JavaScript; IndexedDB; Progressive Web App  
 **Hosting:** GitHub Pages (free static hosting)  
 **Paid APIs required:** None for the current workflow
@@ -14,6 +14,11 @@ A mobile-first, installable, offline-ready prospecting CRM for discovering busin
 - **Google Maps and Google Search builder:** generate targeted searches by business category and location, save reusable search presets, open them in Maps or Google Search, then capture listing links/details in the app.
 - **Bulk CSV import and export:** import business rows using common column headings; export prospect records to CSV. A ready-to-fill header template is in `templates/prospect-import-template.csv`.
 - **Duplicate detection:** compares full normalised phone numbers, website domains, Google Place IDs, and name/address similarity. It proposes matches; it never silently merges them. International country codes are preserved to reduce false matches.
+- **Transparent prospect-fit score:** locally scores recorded opportunity signals, with the reasons shown on each record. It is a sorting aid, not an AI prediction or guarantee of conversion.
+- **Industry audit templates:** hotel, real estate, restaurant, healthcare, education, construction, logistics, manufacturing, retail and professional services. Templates seed recommendations only; observed issues still require human verification.
+- **Nurture scheduling and lost reasons:** require a reason when a prospect is marked Lost; a Nurture revisit date creates or updates a linked follow-up task.
+- **Proposal version history:** preserves previous scope, status, amount, validity and notes when a proposal is updated.
+- **Do-not-contact guard:** outreach drafts are blocked for records marked Do not contact.
 - **Duplicate merge review:** choose the record to keep and consolidate missing fields, tags, services, notes, tasks, proposals and activity links.
 - **Sales pipeline:** New → Researched → Qualified → Contacted → Responded → Meeting → Proposal → Negotiation → Won / Lost, plus Nurture. Desktop cards can be dragged between stages.
 - **Website audit records:** structured scores for visual design, mobile, navigation, performance, SEO, content and enquiry conversion. Keeps observed issues separate from recommendations and evidence.
