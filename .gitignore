@@ -1,0 +1,6 @@
+# Local exports and prospect backups must never be committed
+/backups/
+*.backup.json
+*.prospects.json
+.DS_Store
+Thumbs.db
