@@ -22,9 +22,17 @@ Use this checklist after each release and after changing browser/storage logic. 
 - [ ] Confirm website verification evidence and its checked date survive a merge.
 - [ ] Export a JSON backup before testing merge or deletion behaviour.
 
+- [ ] Compare fit scores against the visible reasons; confirm do-not-contact, Won, Lost and archived records score zero.
+- [ ] Confirm the Fit score highest sort follows the calculated local score.
+- [ ] Confirm audit templates default from industry and never create observed findings automatically.
+- [ ] Confirm a Do not contact record produces a blocked outreach message.
+
 ## Sales workflow
 
 - [ ] Create and complete a follow-up task.
+- [ ] Mark a prospect Lost and confirm a reason is required and retained after export/import.
+- [ ] Mark a prospect Nurture with a revisit date and confirm one linked Nurture review task is created or updated.
+- [ ] Update a proposal twice and confirm earlier commercial versions remain visible.
 - [ ] Draft outreach and confirm it does not send automatically.
 - [ ] Create a proposal and move it through statuses.
 - [ ] Check pipeline and reports against the sample records.
